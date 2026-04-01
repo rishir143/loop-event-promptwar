@@ -20,29 +20,25 @@ const Hero: React.FC = () => {
           >
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-hacker-cyan opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-hacker-cyan shadow-[0_0_10px_#00c2ff]"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-hacker-cyan shadow-[0_0_10px_rgba(0,255,156,0.22)]"></span>
             </span>
-            Registrations Open • 1 Apr - 3 Apr
+            Registrations Open • March 26 - April 6
           </Motion.div>
 
-          <div className="relative mb-8">
-            <div className="absolute inset-0 bg-hacker-cyan/10 blur-[120px] rounded-full -z-10" />
-            <div className="absolute inset-0 bg-black/20 backdrop-blur-[2px] -z-10 rounded-3xl scale-110" />
-            <h1 className="text-5xl md:text-7xl lg:text-[10rem] font-black leading-[0.9] tracking-[-0.04em] text-white font-orbitron text-pop">
-              GPL <span className="text-1-0-premium">1.0</span>
-            </h1>
-          </div>
+          <h1 className="text-7xl md:text-[10rem] font-black mb-6 leading-[0.9] tracking-tighter text-white">
+            Prompt<span className="text-[#61cf5a] neon-edge">Wars</span>
+          </h1>
           
           <Motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 1 }}
           >
-            <p className="text-lg md:text-2xl lg:text-4xl font-bold text-white mb-6 tracking-[0.1em] font-orbitron uppercase text-pop brightness-125">
-              Galgotias Programming League
+            <p className="text-2xl md:text-4xl font-bold text-white/90 mb-4 tracking-tight">
+              Prompt Engineering Challenge
             </p>
-            <p className="text-sm md:text-lg lg:text-2xl text-hacker-cyan font-orbitron mb-12 md:mb-16 tracking-[0.4em] md:tracking-[0.6em] uppercase font-black text-pop brightness-110">
-              "Compete. Code. Conquer."
+            <p className="text-lg md:text-2xl text-hacker-cyan/80 font-mono mb-16 tracking-[0.3em] uppercase">
+              "Hack the AI. Break the Limits."
             </p>
           </Motion.div>
 
@@ -50,40 +46,46 @@ const Hero: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="flex flex-wrap justify-center gap-6 md:gap-16 mb-16 md:mb-24 text-white/80"
+            className="flex flex-wrap justify-center gap-10 md:gap-16 mb-20 text-white/60"
           >
-            {[
-              { icon: Calendar, text: "5 April 2026" },
-              { icon: Users, text: "~300 Spots" },
-              { icon: MapPin, text: "Campus One" }
-            ].map((item, idx) => (
-              <div key={idx} className="flex flex-col items-center gap-3 md:gap-4 group">
-                <div className="p-4 md:p-6 rounded-2xl bg-white/5 border border-white/10 group-hover:border-hacker-cyan/50 group-hover:bg-hacker-cyan/5 transition-all duration-500 backdrop-blur-xl shadow-[0_0_30px_rgba(0,194,255,0.05)] group-hover:shadow-[0_0_40px_rgba(0,194,255,0.2)]">
-                  <item.icon className="text-hacker-cyan w-6 h-6 md:w-8 md:h-8 filter drop-shadow-[0_0_12px_rgba(0,194,255,0.8)] brightness-125" />
-                </div>
-                <span className="text-[10px] md:text-sm font-bold uppercase tracking-[0.2em] md:tracking-[0.3em] text-white/70 group-hover:text-white transition-colors font-orbitron text-pop">{item.text}</span>
+            <div className="flex flex-col items-center gap-3 group">
+              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 group-hover:border-hacker-cyan/30 transition-colors backdrop-blur-md">
+                <Calendar className="text-hacker-cyan w-7 h-7" />
               </div>
-            ))}
+              <span className="text-sm font-bold uppercase tracking-widest text-white/40 group-hover:text-white/80 transition-colors">7 April 2026</span>
+            </div>
+            <div className="flex flex-col items-center gap-3 group">
+              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 group-hover:border-hacker-cyan/30 transition-colors backdrop-blur-md">
+                <Users className="text-hacker-cyan w-7 h-7" />
+              </div>
+              <span className="text-sm font-bold uppercase tracking-widest text-white/40 group-hover:text-white/80 transition-colors">50 Students</span>
+            </div>
+            <div className="flex flex-col items-center gap-3 group">
+              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 group-hover:border-hacker-cyan/30 transition-colors backdrop-blur-md">
+                <MapPin className="text-hacker-cyan w-7 h-7" />
+              </div>
+              <span className="text-sm font-bold uppercase tracking-widest text-white/40 group-hover:text-white/80 transition-colors">₹200 Entry</span>
+            </div>
           </Motion.div>
 
           <Motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.8, duration: 0.8 }}
-            className="flex flex-col items-center gap-6 md:gap-8"
+            className="flex flex-col items-center gap-6"
           >
             <a
               href="https://unstop.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative px-8 py-4 md:px-12 md:py-5 lg:px-20 lg:py-8 bg-hacker-cyan text-black font-black text-lg md:text-xl lg:text-2xl rounded-2xl btn-glow-premium animate-pulse-glow-subtle flex items-center justify-center gap-4 overflow-hidden font-orbitron"
+              className="group relative px-16 py-6 bg-hacker-cyan text-black font-black text-xl rounded-2xl btn-glow flex items-center justify-center gap-3 overflow-hidden transition-all active:scale-95"
             >
-              <span className="relative z-10 uppercase tracking-widest">Secure Your Spot</span>
-              <ChevronRight className="relative z-10 w-5 h-5 md:w-6 md:h-6 lg:w-8 lg:h-8 group-hover:translate-x-2 transition-transform duration-300" />
-              <div className="absolute inset-0 bg-white/40 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out" />
+              <span className="relative z-10">Register Now | Mar 26 - Apr 6</span>
+              <ChevronRight className="relative z-10 w-6 h-6 group-hover:translate-x-1 transition-transform" />
+              <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
             </a>
-            <p className="text-xs text-white/50 uppercase tracking-[0.6em] font-black font-orbitron text-pop brightness-125">
-              Finalists receive exclusive swag kits
+            <p className="text-xs text-white/30 uppercase tracking-[0.4em] font-bold">
+              Restricted AI. Hidden objectives. Real-time ranks.
             </p>
           </Motion.div>
         </Motion.div>

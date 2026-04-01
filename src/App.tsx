@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Background from './components/Background';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -8,14 +8,12 @@ import Timeline from './components/Timeline';
 import Prizes from './components/Prizes';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
-import SocialSidebar from './components/SocialSidebar';
 
 const App: React.FC = () => {
   return (
     <div className="relative min-h-screen selection:bg-hacker-cyan selection:text-black bg-transparent overflow-x-hidden">
       <Background />
       <Navbar />
-      <SocialSidebar />
       <main className="relative z-10">
         <Hero />
         <About />

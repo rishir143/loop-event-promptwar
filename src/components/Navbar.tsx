@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import logo from '../assets/hero.png';
 
@@ -32,18 +31,18 @@ const Navbar: React.FC = () => {
           <div className="p-2 rounded-xl bg-hacker-cyan/10 border border-hacker-cyan/20 group-hover:bg-hacker-cyan/20 transition-all duration-300">
             <img src={logo} alt="LOOP Logo" className="h-8 w-8 object-contain" />
           </div>
-          <span className="text-2xl font-black tracking-tighter text-white font-orbitron">
-            GPL <span className="text-1-0-premium">1.0</span>
+          <span className="text-2xl font-black tracking-tighter text-white">
+            Prompt<span className="text-gradient neon-edge">Wars</span>
           </span>
         </div>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center gap-6 xl:gap-10">
+        <div className="hidden md:flex items-center gap-10">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-xs xl:text-sm font-bold uppercase tracking-[0.2em] text-white/50 hover:text-hacker-cyan transition-all duration-300 relative group font-orbitron"
+              className="text-sm font-bold uppercase tracking-widest text-white/50 hover:text-hacker-cyan transition-all duration-300 relative group"
             >
               {link.name}
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-hacker-cyan transition-all duration-300 group-hover:w-full" />
@@ -53,15 +52,15 @@ const Navbar: React.FC = () => {
             href="https://unstop.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 xl:px-8 py-2.5 xl:py-3 bg-hacker-cyan text-black text-[10px] xl:text-xs font-black uppercase tracking-[0.2em] rounded-xl btn-glow hover:scale-105 active:scale-95 transition-all font-orbitron"
+            className="px-8 py-3 bg-hacker-cyan text-black text-xs font-black uppercase tracking-widest rounded-xl btn-glow hover:scale-105 active:scale-95 transition-all"
           >
-            Register Now
+            Register: Mar 26 - Apr 6
           </a>
         </div>
 
         {/* Mobile Menu Toggle */}
         <button
-          className="lg:hidden text-white p-2 rounded-lg bg-white/5 border border-white/10"
+          className="md:hidden text-white"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X /> : <Menu />}
@@ -69,38 +68,31 @@ const Navbar: React.FC = () => {
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <Motion.div 
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden absolute top-full left-0 w-full bg-hacker-dark/95 backdrop-blur-xl border-b border-white/10 overflow-hidden"
-          >
-            <div className="flex flex-col gap-6 py-8 px-6">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="text-lg font-bold uppercase tracking-[0.2em] text-white/70 hover:text-hacker-cyan transition-colors font-orbitron"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  {link.name}
-                </a>
-              ))}
+      {isMobileMenuOpen && (
+        <div className="md:hidden absolute top-full left-0 w-full bg-hacker-dark/95 backdrop-blur-xl border-b border-white/10 py-6 px-6">
+          <div className="flex flex-col gap-4">
+            {navLinks.map((link) => (
               <a
-                href="https://unstop.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full text-center py-4 bg-hacker-cyan text-black font-black uppercase tracking-[0.2em] rounded-xl btn-glow font-orbitron text-sm"
+                key={link.name}
+                href={link.href}
+                className="text-lg font-medium text-white/70 hover:text-hacker-cyan"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Register Now
+                {link.name}
               </a>
-            </div>
-          </Motion.div>
-        )}
-      </AnimatePresence>
+            ))}
+            <a
+              href="https://unstop.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full text-center py-3 bg-hacker-cyan text-black font-bold rounded-lg btn-glow"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Register: Mar 26 - Apr 6
+            </a>
+          </div>
+        </div>
+      )}
     </nav>
   );
 };
