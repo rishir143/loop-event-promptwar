@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oxanium:wght@500;600;700;800&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -11,52 +13,316 @@ html {
 }
 
 body {
-  background-color: #071a14;
-  color: #FFFFFF;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #061a14;
+  color: #e6f1ef;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
   margin: 0;
   overflow-x: hidden;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+.btn-glow,
+nav a,
+.font-tech {
+  font-family: "Oxanium", "Inter", system-ui, sans-serif;
+}
+
+h2,
+h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+p,
+li,
+span,
+small {
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
 .glass-card {
   background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow:
-    0 0 0 1px rgba(0, 255, 156, 0.04),
-    0 12px 40px rgba(0, 0, 0, 0.35);
-  border-radius: 1rem;
+    inset 0 0 32px rgba(255, 255, 255, 0.01),
+    0 12px 40px rgba(0, 0, 0, 0.4);
+  border-radius: 1.25rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 156, 0.05) 0%,
+    transparent 50%,
+    rgba(0, 255, 156, 0.02) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(0, 255, 156, 0.3);
+  box-shadow:
+    inset 0 0 32px rgba(255, 255, 255, 0.02),
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(0, 255, 156, 0.1);
+  transform: translateY(-4px);
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+/* Corner Accents */
+.cyber-corners {
+  position: relative;
+}
+
+.cyber-corners::before,
+.cyber-corners::after,
+.cyber-corners > .corner-bottom-left,
+.cyber-corners > .corner-bottom-right {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(0, 255, 156, 0.4);
+  border-style: solid;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.cyber-corners::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+.cyber-corners::after {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+.cyber-corners > .corner-bottom-left {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+.cyber-corners > .corner-bottom-right {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+.glass-card:hover .cyber-corners::before,
+.glass-card:hover .cyber-corners::after,
+.glass-card:hover .corner-bottom-left,
+.glass-card:hover .corner-bottom-right {
+  border-color: rgba(0, 255, 156, 0.8);
+  width: 15px;
+  height: 15px;
+}
+
+.noise-bg {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent
+    url("http://assets.iceable.com/img/noise-transparent.png") repeat 0 0;
+  background-repeat: repeat;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 9999;
 }
 
 .text-gradient {
-  background: linear-gradient(120deg, #00ff9c 0%, #00c96b 100%);
+  background: linear-gradient(135deg, #00ff9c 0%, #00c96b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.bg-deep-gradient {
-  background: linear-gradient(145deg, #071a14 0%, #0b2a22 55%, #0d2434 100%);
+.text-glow-primary {
+  text-shadow: 0 0 12px rgba(0, 255, 156, 0.4);
 }
 
-.text-glow {
-  text-shadow: 0 0 6px rgba(0, 255, 156, 0.22);
+.bg-cyber-grid {
+  background-size: 50px 50px;
+  background-image:
+    linear-gradient(to right, rgba(0, 255, 156, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 156, 0.05) 1px, transparent 1px);
 }
 
-.neon-edge {
-  text-shadow:
-    0 0 1px rgba(0, 255, 156, 0.55),
-    0 0 10px rgba(0, 255, 156, 0.16);
+.scanline {
+  width: 100%;
+  height: 100px;
+  z-index: 10;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 255, 156, 0.02) 50%,
+    transparent 100%
+  );
+  position: absolute;
+  pointer-events: none;
+}
+
+.btn-cyber {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+.btn-cyber::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: all 0.5s ease;
+  z-index: -1;
+}
+
+.btn-cyber:hover::before {
+  left: 100%;
+}
+
+.wars-highlight {
+  background: linear-gradient(135deg, #00ff9c 0%, #00c96b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 8px rgba(0, 255, 156, 0.4));
+}
+
+.wars-glitch {
+  position: relative;
+  display: inline-block;
+  animation: warsFlicker 3.4s ease-in-out infinite;
+}
+
+.wars-glitch::before,
+.wars-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wars-glitch::before {
+  color: rgba(0, 255, 156, 0.28);
+  transform: translateX(-1px);
+  animation: warsGlitchShift 4.8s linear infinite;
+}
+
+.wars-glitch::after {
+  color: rgba(0, 201, 107, 0.22);
+  transform: translateX(1px);
+  animation: warsGlitchShift 5.2s linear infinite reverse;
+}
+
+.war-panel-3d {
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(10deg) rotateY(-12deg);
+}
+
+.war-panel-inner {
+  transform: translateZ(10px);
+  box-shadow:
+    inset 0 0 0 1px rgba(28, 170, 217, 0.08),
+    0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.war-grid {
+  background-image:
+    linear-gradient(rgba(0, 255, 156, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 156, 0.07) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 0.52;
+  animation: wireDrift 1.8s linear infinite;
+}
+
+.war-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  opacity: 0.2;
+  animation: scanDrift 0.9s linear infinite;
+}
+
+.fast-3d-object {
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, rgba(82, 215, 255, 0.16), rgba(28, 170, 217, 0.05)),
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(82, 215, 255, 0.3),
+      rgba(28, 170, 217, 0.03)
+    );
+  border: 1px solid rgba(82, 215, 255, 0.14);
+  box-shadow:
+    inset 0 0 22px rgba(82, 215, 255, 0.06),
+    0 0 22px rgba(28, 170, 217, 0.09);
+  transform-style: preserve-3d;
+  transform: perspective(700px) rotateX(28deg) rotateY(24deg);
 }
 
 .btn-glow {
-  box-shadow: 0 0 10px rgba(0, 255, 156, 0.18);
+  box-shadow: 0 0 10px rgba(82, 215, 255, 0.18);
   transition: all 0.3s ease;
 }
 
 .btn-glow:hover {
-  box-shadow: 0 0 18px rgba(0, 255, 156, 0.35);
+  box-shadow: 0 0 18px rgba(82, 215, 255, 0.35);
   transform: translateY(-2px);
+}
+
+.sketchfab-bg {
+  opacity: 0.18;
+  mix-blend-mode: screen;
+  filter: saturate(0.75) contrast(0.9) brightness(0.62);
 }
 
 .scroll-reveal {
@@ -70,13 +336,81 @@ body {
   transform: translateY(0);
 }
 
+@keyframes wireDrift {
+  0% {
+    background-position:
+      0 0,
+      0 0;
+  }
+  100% {
+    background-position:
+      42px 42px,
+      -42px 0;
+  }
+}
+
+@keyframes scanDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 12px;
+  }
+}
+
+@keyframes warsFlicker {
+  0%,
+  90%,
+  100% {
+    opacity: 1;
+  }
+  91% {
+    opacity: 0.92;
+  }
+  92% {
+    opacity: 1;
+  }
+}
+
+@keyframes warsGlitchShift {
+  0%,
+  92%,
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  93% {
+    opacity: 0.55;
+    transform: translateX(-1px);
+  }
+  94% {
+    opacity: 0.25;
+    transform: translateX(1px);
+  }
+}
+
+@media (max-width: 640px) {
+  .war-grid {
+    opacity: 0.34;
+    background-size: 52px 52px;
+  }
+
+  .war-scanlines {
+    opacity: 0.1;
+  }
+
+  .fast-3d-object {
+    display: none;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #071a14;
+  background: #08141f;
 }
 
 ::-webkit-scrollbar-thumb {

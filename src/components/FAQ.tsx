@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion as Motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, ChevronUp, MessageSquare } from "lucide-react";
+import { ChevronDown, MessageSquare } from "lucide-react";
 
 const FAQ: React.FC = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
@@ -33,16 +33,21 @@ const FAQ: React.FC = () => {
   ];
 
   return (
-    <section id="faq" className="py-32 relative overflow-hidden">
-      <div className="container mx-auto px-6 max-w-4xl">
+    <section id="faq" className="py-32 relative overflow-hidden bg-transparent backdrop-blur-sm">
+      <div className="container mx-auto px-6 max-w-4xl relative z-10">
         <div className="flex flex-col items-center text-center mb-20">
-          <div className="p-3 rounded-2xl bg-hacker-cyan/10 border border-hacker-cyan/20 mb-6 backdrop-blur-md">
-            <MessageSquare className="w-6 h-6 text-hacker-cyan" />
-          </div>
-          <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-white">
+          <Motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="p-3 rounded-2xl bg-hacker-primary/10 border border-hacker-primary/20 mb-6 backdrop-blur-md"
+          >
+            <MessageSquare className="w-6 h-6 text-hacker-primary" />
+          </Motion.div>
+          <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-white font-tech uppercase">
             Support <span className="text-gradient">Center</span>
           </h2>
-          <p className="text-white/40 mt-4 text-lg max-w-2xl">
+          <p className="text-white/50 mt-4 text-lg max-w-2xl font-inter">
             Everything you need to know before you attack the sandbox.
           </p>
         </div>
@@ -55,14 +60,17 @@ const FAQ: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
-              className="glass-card overflow-hidden group"
+              className={`glass-card overflow-hidden group border-l-4 transition-all duration-300 ${openIdx === idx ? 'border-l-hacker-primary bg-hacker-primary/5' : 'border-l-transparent'}`}
             >
               <button
-                className="w-full p-8 flex justify-between items-center gap-6 text-left"
+                className="w-full p-6 md:p-8 flex justify-between items-center gap-6 text-left relative"
                 onClick={() => setOpenIdx(openIdx === idx ? null : idx)}
               >
-                <h3 className="text-xl font-bold text-white/90 group-hover:text-hacker-cyan transition-colors">{faq.q}</h3>
-                <div className={`p-2 rounded-full transition-all duration-300 ${openIdx === idx ? 'bg-hacker-cyan text-black rotate-180' : 'bg-white/5 text-hacker-cyan group-hover:bg-hacker-cyan/20'}`}>
+                <div className="flex items-center gap-4">
+                  <span className="text-hacker-primary/30 font-mono text-xs hidden sm:block">[{idx + 1 < 10 ? `0${idx + 1}` : idx + 1}]</span>
+                  <h3 className={`text-lg md:text-xl font-bold transition-colors font-tech uppercase tracking-tight ${openIdx === idx ? 'text-hacker-primary' : 'text-white group-hover:text-hacker-primary'}`}>{faq.q}</h3>
+                </div>
+                <div className={`p-2 rounded-xl transition-all duration-300 border ${openIdx === idx ? 'bg-hacker-primary text-hacker-dark border-hacker-primary rotate-180 shadow-glow' : 'bg-white/5 text-hacker-primary border-hacker-primary/20 group-hover:bg-hacker-primary/10'}`}>
                   <ChevronDown className="w-5 h-5" />
                 </div>
               </button>
@@ -74,8 +82,15 @@ const FAQ: React.FC = () => {
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <div className="px-8 pb-8 text-white/50 text-lg leading-relaxed border-t border-white/5 pt-6">
-                      {faq.a}
+                    <div className="px-6 pb-6 md:px-8 md:pb-8 text-white/60 text-base md:text-lg leading-relaxed border-t border-hacker-primary/10 pt-6 font-inter relative">
+                      <div className="absolute top-6 left-8 w-1 h-full bg-hacker-primary/10 hidden sm:block" />
+                      <div className="sm:pl-6 flex flex-col gap-4">
+                        <div className="flex items-center gap-2 text-[10px] text-hacker-primary/40 font-mono uppercase tracking-widest">
+                          <span className="w-2 h-2 rounded-full bg-hacker-primary animate-pulse" />
+                          Authorized Response
+                        </div>
+                        <p>{faq.a}</p>
+                      </div>
                     </div>
                   </Motion.div>
                 )}
